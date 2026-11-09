@@ -54,19 +54,6 @@ include(${DSE_MODELC_EXTERNAL_DIR}/lua.cmake)
 include(${DSE_MODELC_EXTERNAL_DIR}/dlfcnwin32.cmake)
 
 
-# External Project - DSE Network Codec
-# ------------------------------------
-FetchContent_Declare(dse_ncodec
-    URL                 $ENV{DSE_NCODEC_URL}
-    HTTP_USERNAME       $ENV{DSE_NCODEC_URL_USER}
-    HTTP_PASSWORD       $ENV{DSE_NCODEC_URL_TOKEN}
-    SOURCE_DIR          "$ENV{EXTERNAL_BUILD_DIR}/dse.ncodec"
-    SOURCE_SUBDIR       dse
-)
-FetchContent_MakeAvailable(dse_ncodec)
-set(DSE_NCODEC_INCLUDE_DIR ${dse_ncodec_SOURCE_DIR})
-
-
 # External Project - DSE ModelC Library (for linking to mstep)
 # -------------------------------------
 set(MODELC_BINARY_DIR "$ENV{EXTERNAL_BUILD_DIR}/dse.modelc.lib")
@@ -143,7 +130,6 @@ target_link_libraries(test_network
     PUBLIC
         -Wl,-Bstatic modelc -Wl,-Bdynamic ${CMAKE_DL_LIBS}
     PRIVATE
-        ab-codec
         cmocka
         dse_external_yaml
         dse_external_dl
@@ -184,7 +170,6 @@ target_link_libraries(test_mstep
     PUBLIC
         -Wl,-Bstatic modelc -Wl,-Bdynamic ${CMAKE_DL_LIBS}
     PRIVATE
-        ab-codec
         cmocka
         dse_external_yaml
         dse_external_lua

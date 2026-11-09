@@ -67,16 +67,6 @@ FetchContent_Declare(dse_modelc_lib
 )
 FetchContent_MakeAvailable(dse_modelc_lib)
 
-# DSE Network Codec
-# -----------------
-FetchContent_Declare(dse_ncodec
-    URL                 $ENV{DSE_NCODEC_URL}
-    HTTP_USERNAME       $ENV{DSE_NCODEC_URL_USER}
-    HTTP_PASSWORD       $ENV{DSE_NCODEC_URL_TOKEN}
-    SOURCE_DIR          "$ENV{EXTERNAL_BUILD_DIR}/dse.ncodec"
-)
-FetchContent_MakeAvailable(dse_ncodec)
-
 
 # Shared Externals (from ModelC)
 # ----------------
@@ -113,7 +103,6 @@ function(oss_copy src dst)
 endfunction()
 oss_copy(${dse_clib_SOURCE_DIR}                 boschglobal/dse.clib)
 oss_copy(${dse_modelc_SOURCE_DIR}               boschglobal/dse.modelc)
-oss_copy(${dse_ncodec_SOURCE_DIR}               boschglobal/dse.ncodec)
 oss_copy(${cantools_SOURCE_DIR}                 cantools/cantools)
 oss_copy(dse_external_dl_build                  dlfcn-win32/dlfcn-win32)
 oss_copy(dse_external_yaml_build                yaml/libyaml)
